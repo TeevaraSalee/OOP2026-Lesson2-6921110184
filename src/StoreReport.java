@@ -8,8 +8,8 @@ public class StoreReport {
     StoreReport(String storeName) {
         this.storeName = storeName;
     }
-
-    static void printHeader() {
+    // เอา static ออก
+    void printHeader() {
         System.out.println("=== " + storeName + " ===");
         reportsPrinted++;
     }
@@ -17,14 +17,14 @@ public class StoreReport {
     void printFooter() {
         System.out.println("Reports printed: " + reportsPrinted);
     }
-
-    static int getReportsPrinted() {     // must stay static
-        return this.reportsPrinted;
+    // เอา this ออก
+    static int getReportsPrinted() {    // must stay static
+        return reportsPrinted;
     }
-
+    // เรียกผ่าน object
     public static void main(String[] args) {
         StoreReport r = new StoreReport("Campus Store");
-        printHeader();
-        printFooter();
+        r.printHeader();
+        r.printFooter();
     }
 }
